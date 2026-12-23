@@ -1,9 +1,14 @@
 <!DOCTYPE html>
 <html lang="fr" data-theme="dark">
 <head>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#7c5cff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="KAYZER SOUND" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KAYZER SOUND — Services Audio, DJ, Vidéo, Graphisme & IT</title>
+  <title>KAYZER SOUND - Services Audio, DJ, Vidéo, Graphisme & IT</title>
   <style>
     :root {
       --bg: #070812;
@@ -914,6 +919,12 @@
       } catch (_) {}
       showPage(location.hash.replace(/^#/, "") || "accueil");
     })();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
