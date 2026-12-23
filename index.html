@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KAYZER SOUND — Services Audio, DJ, Vidéo, Graphisme & IT</title>
+  <style>
+    :root {
+      --bg: #070812;
+      --surface: #101324;
+      --surface-2: #171b33;
+      --text: #f3f5ff;
+      --muted: #a8b0d3;
+      --border: rgba(255, 255, 255, 0.12);
+      --accent: #7c5cff;
+      --accent-2: #00e5ff;
+      --ok: #19c37d;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-2: #eef1f8;
+      --text: #121526;
+      --muted: #535b78;
+      --border: rgba(18, 21, 38, 0.12);
+      --accent: #5538e8;
+      --accent-2: #0088cc;
+      --shadow: 0 10px 24px rgba(18, 21, 38, 0.08);
+    }
+
+    html[data-theme="neon"] {
+      --bg: #05020d;
+      --surface: #120826;
+      --surface-2: #1d0d3d;
+      --text: #fdf7ff;
+      --muted: #d1b6ff;
+      --border: rgba(255, 0, 200, 0.28);
+      --accent: #ff2a85;
+      --accent-2: #00f5d4;
+      --shadow: 0 0 28px rgba(255, 42, 133, 0.22);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      font-size: 0.95rem;
+    }
+    .brand-badge {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-size: 0.85rem;
+    }
+    .brand-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-desktop {
+      display: none;
+      gap: 4px;
+      align-items: center;
+    }
+    .nav-link {
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      border: 1px solid transparent;
+    }
+    .nav-link.active, .nav-link:hover {
+      color: var(--text);
+      background: var(--surface-2);
+      border-color: var(--border);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      height: 34px;
+      min-width: 34px;
+      padding: 0 9px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .menu-btn { display: inline-flex; }
+
+    @media (min-width: 860px) {
+      .nav-desktop { display: flex; }
+      .menu-btn { display: none; }
+    }
+
+    /* Mobile drawer */
+    .drawer {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 10px 14px 14px;
+    }
+    .drawer.open { display: block; }
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    /* Layout */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 14px 56px;
+    }
+    .page { display: none; }
+    .page.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hero {
+      background: linear-gradient(145deg, var(--surface), var(--surface-2));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 20px;
+      box-shadow: var(--shadow);
+    }
+    .pill {
+      display: inline-block;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: color-mix(in srgb, var(--accent) 20%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 10px; font-size: clamp(1.65rem, 4vw, 2.55rem); line-height: 1.15; }
+    h2 { margin: 0 0 8px; font-size: 1.45rem; }
+    h3 { margin: 0 0 6px; font-size: 1.1rem; }
+    p { margin: 0 0 10px; color: var(--muted); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .price {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 8px 0 4px;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-color: transparent;
+      color: #fff;
+    }
+    .btn-wa {
+      background: #16a34a;
+      border-color: transparent;
+      color: #fff;
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font: inherit;
+    }
+    textarea { min-height: 95px; resize: vertical; }
+
+    .summary-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+    .status-chip {
+      font-size: 0.76rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+    .status-chip.active {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      padding: 10px 16px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 100;
+      font-size: 0.88rem;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 18px 14px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="#accueil" data-page="accueil">
+        <span class="brand-badge" aria-hidden="true">KS</span>
+        <span class="brand-text">KAYZER SOUND</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navigation principale">
+        <a class="nav-link" href="#accueil" data-page="accueil" data-i18n="nav_home">Accueil</a>
+        <a class="nav-link" href="#services" data-page="services" data-i18n="nav_services">Services</a>
+        <a class="nav-link" href="#tarifs" data-page="tarifs" data-i18n="nav_pricing">Tarifs</a>
+        <a class="nav-link" href="#reservation" data-page="reservation" data-i18n="nav_booking">Réservation</a>
+        <a class="nav-link" href="#contact" data-page="contact" data-i18n="nav_contact">Contact</a>
+        <a class="nav-link" href="#parametres" data-page="parametres" data-i18n="nav_settings">Réglages</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="quickThemeBtn" type="button" title="Thème" aria-label="Changer de thème">◐</button>
+        <button class="icon-btn" id="quickLangBtn" type="button" title="Langue" aria-label="Changer de langue">FR</button>
+        <a class="icon-btn" href="#parametres" data-page="parametres" title="Réglages" aria-label="Réglages">⚙</a>
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-label="Menu">☰</button>
+      </div>
+    </div>
+
+    <div class="drawer" id="mobileDrawer">
+      <div class="drawer-grid">
+        <a class="nav-link" href="#accueil" data-page="accueil" data-i18n="nav_home">Accueil</a>
+        <a class="nav-link" href="#services" data-page="services" data-i18n="nav_services">Services</a>
+        <a class="nav-link" href="#tarifs" data-page="tarifs" data-i18n="nav_pricing">Tarifs</a>
+        <a class="nav-link" href="#reservation" data-page="reservation" data-i18n="nav_booking">Réservation</a>
+        <a class="nav-link" href="#contact" data-page="contact" data-i18n="nav_contact">Contact</a>
+        <a class="nav-link" href="#parametres" data-page="parametres" data-i18n="nav_settings">Réglages</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- #accueil -->
+    <section class="page active" id="page-accueil">
+      <div class="hero">
+        <span class="pill" data-i18n="hero_pill">DJ • Audio/Vidéo • Graphisme • IT</span>
+        <h1 data-i18n="hero_title">KAYZER SOUND — Donnez de l'impact à vos projets</h1>
+        <p data-i18n="hero_sub">Prestations événementielles, montage audio/vidéo, identité visuelle et support informatique avec acompte clair de 30 %.</p>
+        <div class="row">
+          <a class="btn btn-primary" href="#reservation" data-page="reservation" data-i18n="cta_book">Réserver maintenant</a>
+          <a class="btn" href="#tarifs" data-page="tarifs" data-i18n="cta_pricing">Voir les tarifs</a>
+        </div>
+        <div class="status-bar" id="pageRegistryBar" aria-label="Pages actives"></div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3 data-i18n="feat_1_t">Devis multi-devises</h3>
+          <p data-i18n="feat_1_d">Visualisez vos packs et l'acompte de 30 % en USD, EUR ou CDF.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="feat_2_t">Réponse rapide</h3>
+          <p data-i18n="feat_2_d">Envoyez votre référence KS-XXXX sur WhatsApp ou par e-mail en un clic.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="feat_3_t">100 % autonome</h3>
+          <p data-i18n="feat_3_d">Aucun CDN externe requis ; vos préférences restent enregistrées localement.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- #services -->
+    <section class="page" id="page-services">
+      <h2 data-i18n="services_title">Nos services</h2>
+      <p data-i18n="services_sub">Des solutions complètes pour vos événements, créations et infrastructures.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>DJ & Sonorisation</h3>
+          <p>Mix live, playlists sur mesure, animation d'événements privés, concerts et lancements.</p>
+          <a class="btn" href="#reservation" data-page="reservation" data-service="DJ & Sonorisation">Choisir</a>
+        </div>
+        <div class="card">
+          <h3>Montage Audio & Vidéo</h3>
+          <p>Mastering, nettoyage vocal, capsules réseaux sociaux, clips et habillage sonore.</p>
+          <a class="btn" href="#reservation" data-page="reservation" data-service="Montage Audio & Vidéo">Choisir</a>
+        </div>
+        <div class="card">
+          <h3>Graphisme & Identité</h3>
+          <p>Logos, affiches événementielles, pochettes musicales, bannières et kits réseaux.</p>
+          <a class="btn" href="#reservation" data-page="reservation" data-service="Graphisme & Identité">Choisir</a>
+        </div>
+        <div class="card">
+          <h3>Support IT & Web</h3>
+          <p>Configuration système, dépannage, optimisation de postes et déploiement de pages vitrines.</p>
+          <a class="btn" href="#reservation" data-page="reservation" data-service="Support IT & Web">Choisir</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- #tarifs -->
+    <section class="page" id="page-tarifs">
+      <h2 data-i18n="pricing_title">Tarifs & Acompte (30 %)</h2>
+      <p data-i18n="pricing_sub">Conversion automatique selon votre devise active.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Pack Essentiel</h3>
+          <div class="price" data-usd="50">$50</div>
+          <p class="deposit-note">Acompte 30 % : <strong data-deposit-for="50">$15</strong></p>
+          <p>Création graphique rapide, retouche audio/vidéo ou diagnostic IT.</p>
+          <a class="btn btn-primary" href="#reservation" data-page="reservation" data-pack="essential">Réserver Essentiel</a>
+        </div>
+        <div class="card">
+          <h3>Pack Pro</h3>
+          <div class="price" data-usd="150">$150</div>
+          <p class="deposit-note">Acompte 30 % : <strong data-deposit-for="150">$45</strong></p>
+          <p>Pack complet média + identité ou session studio/IT approfondie.</p>
+          <a class="btn btn-primary" href="#reservation" data-page="reservation" data-pack="pro">Réserver Pro</a>
+        </div>
+        <div class="card">
+          <h3>Pack Événement</h3>
+          <div class="price" data-usd="300">$300</div>
+          <p class="deposit-note">Acompte 30 % : <strong data-deposit-for="300">$90</strong></p>
+          <p>Prestation DJ / couverture complète avec coordination et livrables prioritaires.</p>
+          <a class="btn btn-primary" href="#reservation" data-page="reservation" data-pack="event">Réserver Événement</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- #reservation -->
+    <section class="page" id="page-reservation">
+      <h2>Réservation</h2>
+      <p>Générez une référence KS-XXXX et envoyez votre demande par WhatsApp ou E-mail.</p>
+      <form class="card" id="bookingForm">
+        <div class="form-grid">
+          <div>
+            <label for="clientName">Nom complet *</label>
+            <input id="clientName" type="text" required placeholder="Ex. Franck Kab" />
+          </div>
+          <div>
+            <label for="clientContact">Téléphone / WhatsApp *</label>
+            <input id="clientContact" type="text" required placeholder="+243..." />
+          </div>
+          <div>
+            <label for="serviceSelect">Service</label>
+            <select id="serviceSelect">
+              <option value="DJ & Sonorisation">DJ & Sonorisation</option>
+              <option value="Montage Audio & Vidéo">Montage Audio & Vidéo</option>
+              <option value="Graphisme & Identité">Graphisme & Identité</option>
+              <option value="Support IT & Web">Support IT & Web</option>
+            </select>
+          </div>
+          <div>
+            <label for="packSelect">Formule</label>
+            <select id="packSelect">
+              <option value="essential">Pack Essentiel</option>
+              <option value="pro">Pack Pro</option>
+              <option value="event">Pack Événement</option>
+            </select>
+          </div>
+          <div>
+            <label for="eventDate">Date souhaitée</label>
+            <input id="eventDate" type="date" />
+          </div>
+          <div>
+            <label for="eventLocation">Lieu / Format</label>
+            <input id="eventLocation" type="text" placeholder="Ex. Lubumbashi / En ligne" />
+          </div>
+          <div>
+            <label for="paymentMode">Mode de paiement</label>
+            <select id="paymentMode">
+              <option value="Mobile Money">Mobile Money</option>
+              <option value="Carte bancaire">Carte bancaire</option>
+              <option value="Virement / Cash">Virement / Cash</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <label for="bookingNotes">Détails du projet</label>
+          <textarea id="bookingNotes" placeholder="Durée, style musical, formats souhaités..."></textarea>
+        </div>
+
+        <div class="summary-box" id="bookingSummary">
+          Total : <strong id="sumTotal">$50</strong> • Acompte (30 %) : <strong id="sumDeposit">$15</strong>
+        </div>
+
+        <div class="row">
+          <button class="btn btn-wa" id="sendWaBtn" type="button">Envoyer sur WhatsApp</button>
+          <button class="btn btn-primary" id="sendMailBtn" type="button">Envoyer par E-mail</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- #contact -->
+    <section class="page" id="page-contact">
+      <h2>Contact</h2>
+      <p>Écrivez-nous directement pour vos demandes sur mesure.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Coordonnées directes</h3>
+          <p>Lun – Dim : 08h00 à 22h00</p>
+          <p>WhatsApp : <a id="contactWaLink" href="https://wa.me/234800365216" target="_blank" rel="noopener"><strong>+234 80 036 52 16</strong></a></p>
+          <p>E-mail : <a id="contactMailLink" href="mailto:kayzersound@gmail.com"><strong>kayzersound@gmail.com</strong></a></p>
+          <div class="row">
+            <a class="btn btn-wa" id="contactWaBtn" href="https://wa.me/234800365216" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn btn-primary" id="contactMailBtn" href="mailto:kayzersound@gmail.com?subject=Contact%20KAYZER%20SOUND">E-mail</a>
+            <button class="btn" id="copyMailBtn" type="button">Copier l'e-mail</button>
+          </div>
+        </div>
+
+        <form class="card" id="quickMailForm">
+          <h3>Message rapide par e-mail</h3>
+          <div class="form-grid">
+            <div>
+              <label for="quickRef">Référence (optionnel)</label>
+              <input id="quickRef" type="text" placeholder="KS-XXXX" />
+            </div>
+            <div>
+              <label for="quickName">Nom complet *</label>
+              <input id="quickName" type="text" required placeholder="Votre nom" />
+            </div>
+          </div>
+          <div style="margin-top:10px;">
+            <label for="quickMsg">Message *</label>
+            <textarea id="quickMsg" required placeholder="Votre demande..."></textarea>
+          </div>
+          <div class="row">
+            <button class="btn btn-primary" type="submit">Ouvrir dans l'e-mail</button>
+            <a class="btn" id="fallbackMailto" href="mailto:kayzersound@gmail.com">Lien direct</a>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- #parametres -->
+    <section class="page" id="page-parametres">
+      <h2>Réglages</h2>
+      <p>Personnalisez l'apparence, la langue, la devise et les coordonnées enregistrées.</p>
+      <div class="card">
+        <div class="form-grid">
+          <div>
+            <label for="setTheme">Thème</label>
+            <select id="setTheme">
+              <option value="dark">Sombre</option>
+              <option value="light">Clair</option>
+              <option value="neon">Néon Cyber</option>
+            </select>
+          </div>
+          <div>
+            <label for="setLang">Langue</label>
+            <select id="setLang">
+              <option value="fr">Français</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+          <div>
+            <label for="setCurrency">Devise</label>
+            <select id="setCurrency">
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="CDF">CDF (FC)</option>
+            </select>
+          </div>
+          <div>
+            <label for="setWhatsapp">WhatsApp (chiffres uniquement)</label>
+            <input id="setWhatsapp" type="text" />
+          </div>
+          <div>
+            <label for="setEmail">E-mail de réception</label>
+            <input id="setEmail" type="email" />
+          </div>
+        </div>
+        <div class="row">
+          <button class="btn btn-primary" id="saveSettingsBtn" type="button">Enregistrer</button>
+          <button class="btn" id="resetSettingsBtn" type="button">Réinitialiser</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    KAYZER SOUND • +234 80 036 52 16 • kayzersound@gmail.com
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const SETTINGS_KEY = "kayzer_sound_settings_v1";
+      const LAST_REF_KEY = "kayzer_sound_last_ref_v1";
+      const PAGES = ["accueil", "services", "tarifs", "reservation", "contact", "parametres"];
+      const PACK_USD = { essential: 50, pro: 150, event: 300 };
+      const RATES = {
+        USD: { factor: 1, symbol: "$", prefix: true },
+        EUR: { factor: 0.92, symbol: "€", prefix: false },
+        CDF: { factor: 2800, symbol: " FC", prefix: false }
+      };
+      const DEFAULTS = {
+        theme: "dark",
+        lang: "fr",
+        currency: "USD",
+        whatsapp: "234800365216",
+        email: "kayzersound@gmail.com"
+      };
+
+      const I18N = {
+        fr: {
+          nav_home: "Accueil", nav_services: "Services", nav_pricing: "Tarifs",
+          nav_booking: "Réservation", nav_contact: "Contact", nav_settings: "Réglages",
+          hero_pill: "DJ • Audio/Vidéo • Graphisme • IT",
+          hero_title: "KAYZER SOUND — Donnez de l'impact à vos projets",
+          hero_sub: "Prestations événementielles, montage audio/vidéo, identité visuelle et support informatique avec acompte clair de 30 %.",
+          cta_book: "Réserver maintenant", cta_pricing: "Voir les tarifs",
+          feat_1_t: "Devis multi-devises", feat_1_d: "Visualisez vos packs et l'acompte de 30 % en USD, EUR ou CDF.",
+          feat_2_t: "Réponse rapide", feat_2_d: "Envoyez votre référence KS-XXXX sur WhatsApp ou par e-mail en un clic.",
+          feat_3_t: "100 % autonome", feat_3_d: "Aucun CDN externe requis ; vos préférences restent enregistrées localement.",
+          services_title: "Nos services", services_sub: "Des solutions complètes pour vos événements, créations et infrastructures.",
+          pricing_title: "Tarifs & Acompte (30 %)", pricing_sub: "Conversion automatique selon votre devise active."
+        },
+        en: {
+          nav_home: "Home", nav_services: "Services", nav_pricing: "Pricing",
+          nav_booking: "Booking", nav_contact: "Contact", nav_settings: "Settings",
+          hero_pill: "DJ • Audio/Video • Design • IT",
+          hero_title: "KAYZER SOUND — Power up your projects",
+          hero_sub: "Event DJing, audio/video editing, visual identity, and IT support with a clear 30% deposit.",
+          cta_book: "Book now", cta_pricing: "View pricing",
+          feat_1_t: "Multi-currency quotes", feat_1_d: "Check packages and the 30% deposit in USD, EUR, or CDF.",
+          feat_2_t: "Fast response", feat_2_d: "Send your KS-XXXX reference via WhatsApp or email in one click.",
+          feat_3_t: "Self-contained", feat_3_d: "No external CDN required; settings stay saved locally.",
+          services_title: "Our services", services_sub: "Complete solutions for events, media production, and IT.",
+          pricing_title: "Pricing & Deposit (30%)", pricing_sub: "Automatic conversion based on your selected currency."
+        }
+      };
+
+      function loadSettings() {
+        try {
+          const raw = localStorage.getItem(SETTINGS_KEY);
+          return raw ? { ...DEFAULTS, ...JSON.parse(raw) } : { ...DEFAULTS };
+        } catch (_) {
+          return { ...DEFAULTS };
+        }
+      }
+
+      let settings = loadSettings();
+
+      function saveSettings() {
+        try {
+          localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+        } catch (_) {}
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toast.classList.remove("show"), 2800);
+      }
+
+      function formatMoney(usdAmount) {
+        const rate = RATES[settings.currency] || RATES.USD;
+        const val = Math.round(usdAmount * rate.factor);
+        const formatted = val.toLocaleString("fr-FR");
+        return rate.prefix ? `${rate.symbol}${formatted}` : `${formatted}${rate.symbol}`;
+      }
+
+      function applyI18n() {
+        const dict = I18N[settings.lang] || I18N.fr;
+        document.documentElement.lang = settings.lang;
+        document.getElementById("quickLangBtn").textContent = settings.lang.toUpperCase();
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const k = el.getAttribute("data-i18n");
+          if (dict[k]) el.textContent = dict[k];
+        });
+      }
+
+      function applyPrices() {
+        document.querySelectorAll("[data-usd]").forEach((el) => {
+          const usd = Number(el.getAttribute("data-usd"));
+          el.textContent = formatMoney(usd);
+        });
+        document.querySelectorAll("[data-deposit-for]").forEach((el) => {
+          const usd = Number(el.getAttribute("data-deposit-for"));
+          el.textContent = formatMoney(usd * 0.3);
+        });
+        updateBookingSummary();
+      }
+
+      function updateBookingSummary() {
+        const pack = document.getElementById("packSelect").value;
+        const usd = PACK_USD[pack] || 50;
+        document.getElementById("sumTotal").textContent = formatMoney(usd);
+        document.getElementById("sumDeposit").textContent = formatMoney(usd * 0.3);
+      }
+
+      function syncContactLinks() {
+        const cleanWa = (settings.whatsapp || DEFAULTS.whatsapp).replace(/\D/g, "") || DEFAULTS.whatsapp;
+        const mail = (settings.email || DEFAULTS.email).trim() || DEFAULTS.email;
+        const waUrl = `https://wa.me/${cleanWa}`;
+        const mailUrl = `mailto:${encodeURIComponent(mail)}?subject=${encodeURIComponent("Contact KAYZER SOUND")}`;
+
+        ["contactWaLink", "contactWaBtn"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.href = waUrl;
+        });
+        ["contactMailLink", "contactMailBtn", "fallbackMailto"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.href = id === "fallbackMailto" ? `mailto:${mail}` : mailUrl;
+        });
+        document.getElementById("contactMailLink").innerHTML = `<strong>${mail}</strong>`;
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", settings.theme || "dark");
+      }
+
+      function renderRegistryBar(activePage) {
+        const bar = document.getElementById("pageRegistryBar");
+        bar.innerHTML = PAGES.map((p) => {
+          const cls = p === activePage ? "status-chip active" : "status-chip";
+          return `<a class="${cls}" href="#${p}" data-page="${p}">#${p}</a>`;
+        }).join("");
+      }
+
+      function showPage(page) {
+        const target = PAGES.includes(page) ? page : "accueil";
+        PAGES.forEach((p) => {
+          const sec = document.getElementById(`page-${p}`);
+          if (sec) sec.classList.toggle("active", p === target);
+        });
+        document.querySelectorAll(".nav-link").forEach((a) => {
+          a.classList.toggle("active", a.getAttribute("data-page") === target);
+        });
+        renderRegistryBar(target);
+        document.getElementById("mobileDrawer").classList.remove("open");
+        document.getElementById("menuBtn").setAttribute("aria-expanded", "false");
+        if (location.hash !== `#${target}`) {
+          history.replaceState(null, "", `#${target}`);
+        }
+      }
+
+      function makeRef() {
+        const code = Math.floor(1000 + Math.random() * 9000);
+        const ref = `KS-${code}`;
+        try { localStorage.setItem(LAST_REF_KEY, ref); } catch (_) {}
+        return ref;
+      }
+
+      function buildBookingMessage(ref) {
+        const name = document.getElementById("clientName").value.trim() || "Client";
+        const contact = document.getElementById("clientContact").value.trim() || "-";
+        const service = document.getElementById("serviceSelect").value;
+        const pack = document.getElementById("packSelect").value;
+        const usd = PACK_USD[pack] || 50;
+        const date = document.getElementById("eventDate").value || "-";
+        const loc = document.getElementById("eventLocation").value.trim() || "-";
+        const pay = document.getElementById("paymentMode").value;
+        const notes = document.getElementById("bookingNotes").value.trim() || "-";
+
+        return [
+          `Référence : ${ref}`,
+          `Client : ${name} (${contact})`,
+          `Service : ${service} — Pack ${pack.toUpperCase()}`,
+          `Total : ${formatMoney(usd)} | Acompte 30 % : ${formatMoney(usd * 0.3)}`,
+          `Date : ${date} | Lieu : ${loc}`,
+          `Paiement : ${pay}`,
+          `Notes : ${notes}`
+        ].join("\n");
+      }
+
+      // Navigation
+      document.addEventListener("click", (e) => {
+        const link = e.target.closest("[data-page]");
+        if (!link) return;
+        e.preventDefault();
+        const service = link.getAttribute("data-service");
+        const pack = link.getAttribute("data-pack");
+        if (service) document.getElementById("serviceSelect").value = service;
+        if (pack) {
+          document.getElementById("packSelect").value = pack;
+          updateBookingSummary();
+        }
+        showPage(link.getAttribute("data-page"));
+      });
+
+      window.addEventListener("hashchange", () => {
+        showPage(location.hash.replace(/^#/, ""));
+      });
+
+      document.getElementById("menuBtn").addEventListener("click", () => {
+        const drawer = document.getElementById("mobileDrawer");
+        const open = drawer.classList.toggle("open");
+        document.getElementById("menuBtn").setAttribute("aria-expanded", String(open));
+      });
+
+      // Quick toggles
+      const themeOrder = ["dark", "light", "neon"];
+      document.getElementById("quickThemeBtn").addEventListener("click", () => {
+        const next = themeOrder[(themeOrder.indexOf(settings.theme) + 1) % themeOrder.length];
+        settings.theme = next;
+        saveSettings();
+        applyTheme();
+        syncSettingsForm();
+        showToast(`Thème : ${next}`);
+      });
+
+      document.getElementById("quickLangBtn").addEventListener("click", () => {
+        settings.lang = settings.lang === "fr" ? "en" : "fr";
+        saveSettings();
+        applyI18n();
+        syncSettingsForm();
+      });
+
+      // Booking actions
+      document.getElementById("packSelect").addEventListener("change", updateBookingSummary);
+
+      document.getElementById("sendWaBtn").addEventListener("click", () => {
+        const ref = makeRef();
+        const msg = buildBookingMessage(ref);
+        const cleanWa = (settings.whatsapp || DEFAULTS.whatsapp).replace(/\D/g, "") || DEFAULTS.whatsapp;
+        window.open(`https://wa.me/${cleanWa}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+        document.getElementById("quickRef").value = ref;
+        showToast(`Référence ${ref} prête sur WhatsApp`);
+      });
+
+      document.getElementById("sendMailBtn").addEventListener("click", () => {
+        const ref = makeRef();
+        const msg = buildBookingMessage(ref);
+        const mail = (settings.email || DEFAULTS.email).trim() || DEFAULTS.email;
+        const url = `mailto:${encodeURIComponent(mail)}?subject=${encodeURIComponent("Réservation KAYZER SOUND " + ref)}&body=${encodeURIComponent(msg)}`;
+        document.getElementById("fallbackMailto").href = url;
+        document.getElementById("quickRef").value = ref;
+        window.location.href = url;
+        showToast(`E-mail préparé (${ref})`);
+      });
+
+      // Contact quick email
+      document.getElementById("quickMailForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const ref = document.getElementById("quickRef").value.trim();
+        const name = document.getElementById("quickName").value.trim();
+        const msg = document.getElementById("quickMsg").value.trim();
+        const mail = (settings.email || DEFAULTS.email).trim() || DEFAULTS.email;
+        const subject = ref ? `Contact KAYZER SOUND (${ref})` : `Contact KAYZER SOUND — ${name}`;
+        const body = `${ref ? "Référence : " + ref + "\n" : ""}Nom : ${name}\n\n${msg}`;
+        const url = `mailto:${encodeURIComponent(mail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        document.getElementById("fallbackMailto").href = url;
+        window.location.href = url;
+        showToast("Ouverture du client e-mail...");
+      });
+
+      document.getElementById("copyMailBtn").addEventListener("click", async () => {
+        const mail = (settings.email || DEFAULTS.email).trim() || DEFAULTS.email;
+        try {
+          await navigator.clipboard.writeText(mail);
+          showToast(`Copié : ${mail}`);
+        } catch (_) {
+          showToast(mail);
+        }
+      });
+
+      // Settings form
+      function syncSettingsForm() {
+        document.getElementById("setTheme").value = settings.theme;
+        document.getElementById("setLang").value = settings.lang;
+        document.getElementById("setCurrency").value = settings.currency;
+        document.getElementById("setWhatsapp").value = settings.whatsapp;
+        document.getElementById("setEmail").value = settings.email;
+      }
+
+      document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+        settings.theme = document.getElementById("setTheme").value;
+        settings.lang = document.getElementById("setLang").value;
+        settings.currency = document.getElementById("setCurrency").value;
+        settings.whatsapp = document.getElementById("setWhatsapp").value.replace(/\D/g, "") || DEFAULTS.whatsapp;
+        settings.email = document.getElementById("setEmail").value.trim() || DEFAULTS.email;
+        saveSettings();
+        applyTheme();
+        applyI18n();
+        applyPrices();
+        syncContactLinks();
+        showToast("Réglages enregistrés");
+      });
+
+      document.getElementById("resetSettingsBtn").addEventListener("click", () => {
+        settings = { ...DEFAULTS };
+        saveSettings();
+        syncSettingsForm();
+        applyTheme();
+        applyI18n();
+        applyPrices();
+        syncContactLinks();
+        showToast("Réglages réinitialisés");
+      });
+
+      // Init
+      syncSettingsForm();
+      applyTheme();
+      applyI18n();
+      applyPrices();
+      syncContactLinks();
+      try {
+        const lastRef = localStorage.getItem(LAST_REF_KEY);
+        if (lastRef) document.getElementById("quickRef").value = lastRef;
+      } catch (_) {}
+      showPage(location.hash.replace(/^#/, "") || "accueil");
+    })();
+  </script>
+</body>
+</html>
